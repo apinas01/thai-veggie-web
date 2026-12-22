@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ปลูกผักกินเอง — แดชบอร์ดสอนปลูกผักไทย</title>
+  <meta name="description" content="เว็บแอปพลิเคชันแดชบอร์ดช่วยมือใหม่ปลูกผักไทยกินเองที่บ้าน พร้อมคำแนะนำตามจังหวัด ปฏิทิน และเช็กลิสต์บันทึกอัตโนมัติ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23245C3B'/%3E%3Cpath d='M18 28V16M18 19C13 19 10 15 11 10C15 10 18 13 18 19ZM18 16C18 11 21 8 26 8C26 13 23 16 18 16Z' stroke='%23E8F5E9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='%2374C69D'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="container header-inner">
+        <a href="#explore" class="brand" id="brandHomeBtn" aria-label="กลับหน้าแรก ปลูกผักกินเอง">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 23V12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M14 15C9.5 15 6.5 11.8 7 7C11.2 7 14 10 14 15Z" fill="#A7F3D0" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M14 13C14 8.5 17 5.5 21.5 5.5C21.5 10 18.8 13 14 13Z" fill="#6EE7B7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9.5 23H18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">ปลูกผักกินเอง</span>
+            <span class="brand-subtitle">แดชบอร์ดสอนปลูกผักไทย</span>
+          </div>
+        </a>
+
+        <!-- Desktop View Switcher -->
+        <nav class="nav-tabs desktop-nav" aria-label="เมนูหลัก">
+          <button type="button" class="nav-tab is-active" data-view="explore">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+            <span>สำรวจผัก</span>
+          </button>
+          <button type="button" class="nav-tab" data-view="calendar">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            <span>ปฏิทินและเช็กลิสต์</span>
+            <span class="nav-badge" id="desktopTaskBadge" hidden>0</span>
+          </button>
+        </nav>
+
+        <!-- Header Meta: Month + Province Selector -->
+        <div class="header-controls">
+          <div class="month-pill" title="เดือนปัจจุบัน">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span id="currentMonthLabel">-</span>
+          </div>
+
+          <label class="province-picker" for="provinceSelect">
+            <svg class="icon pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <select id="provinceSelect" aria-label="เลือกจังหวัดของคุณ"></select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- ==================== VIEW 1: EXPLORE & FILTER ==================== -->
+      <section id="view-explore" class="view-section is-active" aria-label="สำรวจผักไทย">
+        <!-- Hero & Regional Tip Banner -->
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="dot-live"></span>
+              <span id="heroRegionLabel">คำแนะนำสำหรับคุณ</span>
+            </div>
+            <h1 class="hero-title">เริ่มปลูกผักสวนครัวที่บ้าน ง่าย ๆ ในแบบคุณ</h1>
+            <p class="hero-desc" id="heroClimateTip">
+              เลือกจังหวัดของคุณด้านบนเพื่อดูผักที่เหมาะกับสภาพอากาศและเดือนปัจจุบัน พร้อมสร้างตารางดูแลอัตโนมัติ
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="heroQuickFilterBtn">
+                ดูผักแนะนำเดือนนี้
+              </button>
+              <button type="button" class="btn btn-soft" id="heroGoCalendarBtn">
+                ไปที่ปฏิทินการปลูก (<span id="heroActiveCount">0</span>)
+              </button>
+            </div>
+          </div>
+          <div class="hero-stats" aria-label="สรุปข้อมูลเบื้องต้น">
+            <div class="hero-stat-box">
+              <span class="hero-stat-num" id="statRecommendedCount">0</span>
+              <span class="hero-stat-label">ชนิดที่เหมาะมากเดือนนี้</span>
+            </div>
+            <div class="hero-stat-box">
+              <span class="hero-stat-num" id="statActiveCropsCount">0</span>
+              <span class="hero-stat-label">กำลังปลูกอยู่</span>
+            </div>
+            <div class="hero-stat-box">
+              <span class="hero-stat-num" id="statTodayTasksCount">0</span>
+              <span class="hero-stat-label">งานที่ต้องทำวันนี้</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seasonal Notice (shown if province is in peak rainy season) -->
+        <div class="weather-tip-banner" id="rainySeasonBanner" hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+          <span id="rainySeasonText"></span>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="ตัวกรองชนิดผัก">
+            <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-filter="all">
+              ทั้งหมด
+            </button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="recommended">
+              เหมาะกับจังหวัดที่เลือก
+            </button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="fast">
+              โตไว (&lt; 30 วัน)
+            </button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="balcony">
+              พื้นที่น้อย / ระเบียง
+            </button>
+          </div>
+
+          <div class="search-box">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="vegSearchInput" placeholder="ค้นหาชื่อผัก เช่น กะเพรา..." aria-label="ค้นหาชื่อผัก" />
+          </div>
+        </div>
+
+        <!-- Result Count & Month Preview Hint -->
+        <div class="results-meta">
+          <span id="resultsCountText">แสดงผักทั้งหมด 6 ชนิด</span>
+          <div class="month-simulator">
+            <label for="monthOverrideSelect">ดูคำแนะนำเดือน:</label>
+            <select id="monthOverrideSelect" aria-label="เปลี่ยนเดือนเพื่อดูคำแนะนำตามฤดูกาล"></select>
+          </div>
+        </div>
+
+        <!-- Vegetable Cards Grid -->
+        <div class="veg-grid" id="vegGrid"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="vegEmptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">🌱</div>
+          <h3>ไม่พบผักที่ตรงกับเงื่อนไข</h3>
+          <p>ลองเปลี่ยนคำค้นหา หรือกดเลือกตัวกรอง “ทั้งหมด” เพื่อดูผักไทยทั้ง 6 ชนิด</p>
+          <button type="button" class="btn btn-soft" id="resetFilterBtn">แสดงผักทั้งหมด</button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: MY PLANTING DASHBOARD & CALENDAR ==================== -->
+      <section id="view-calendar" class="view-section" aria-label="ปฏิทินและเช็กลิสต์การปลูก">
+        <div class="dashboard-header">
+          <div>
+            <h1 class="section-title">ปฏิทินและเช็กลิสต์การปลูก</h1>
+            <p class="section-subtitle">ติดตามภารกิจรายวัน กดติ๊กถูกเมื่อทำเสร็จ ระบบบันทึกข้อมูลลงเครื่องอัตโนมัติ</p>
+          </div>
+          <div class="backup-controls">
+            <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export JSON</span>
+            </button>
+            <label class="btn btn-outline btn-sm file-btn" for="importJsonInput">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Import JSON</span>
+            </label>
+            <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+          </div>
+        </div>
+
+        <!-- KPI Summary Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-green" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </div>
+            <div>
+              <div class="kpi-value" id="kpiActiveCrops">0</div>
+              <div class="kpi-label">ผักที่กำลังปลูก</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-amber" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="kpi-value" id="kpiTodayProgress">0/0</div>
+              <div class="kpi-label">งานวันนี้ที่เสร็จแล้ว</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-rose" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="kpi-value" id="kpiOverdue">0</div>
+              <div class="kpi-label">งานค้างจากวันก่อน</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-teal" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div>
+              <div class="kpi-value" id="kpiOverallPct">0%</div>
+              <div class="kpi-label">ความคืบหน้ารวมทั้งหมด</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Tasks Panel -->
+        <div class="panel today-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">งานที่ต้องทำวันนี้</h2>
+              <span class="date-tag" id="todayDateTag">-</span>
+            </div>
+            <span class="pill-status" id="todayStatusPill">ไม่มีงานวันนี้</span>
+          </div>
+          <div id="overdueTasksWrap" class="overdue-wrap" hidden>
+            <div class="overdue-header">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="overdueTitleText">งานค้างจากวันก่อน</span>
+            </div>
+            <div id="overdueTasksList" class="task-list"></div>
+          </div>
+          <div id="todayTasksList" class="task-list"></div>
+        </div>
+
+        <!-- Calendar + Selected Day Tasks Split Layout -->
+        <div class="calendar-layout">
+          <div class="panel calendar-panel">
+            <div class="calendar-header">
+              <h2 class="calendar-month-title" id="calendarMonthTitle">-</h2>
+              <div class="calendar-nav">
+                <button type="button" class="btn-icon" id="calPrevBtn" aria-label="เดือนก่อนหน้า">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button type="button" class="btn btn-soft btn-sm" id="calTodayBtn">วันนี้</button>
+                <button type="button" class="btn-icon" id="calNextBtn" aria-label="เดือนถัดไป">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span class="is-sun">อา.</span>
+              <span>จ.</span>
+              <span>อ.</span>
+              <span>พ.</span>
+              <span>พฤ.</span>
+              <span>ศ.</span>
+              <span class="is-sat">ส.</span>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="ปฏิทินการดูแลผัก"></div>
+
+            <div class="calendar-legend" id="calendarLegend"></div>
+          </div>
+
+          <aside class="panel day-detail-panel" aria-label="รายการงานของวันที่เลือก">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2 class="panel-title">งานประจำวัน</h2>
+                <span class="date-tag" id="selectedDateLabel">-</span>
+              </div>
+            </div>
+            <div id="selectedDateTasks" class="task-list"></div>
+          </aside>
+        </div>
+
+        <!-- Active Crops Progress List -->
+        <div class="panel crops-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">ผักที่กำลังปลูกอยู่</h2>
+              <span class="count-pill" id="activeCropsCountPill">0 ต้น</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addMoreCropBtn">+ เลือกปลูกผักเพิ่ม</button>
+          </div>
+          <div id="activeCropsList" class="crops-list"></div>
+
+          <!-- Completed / Harvested History -->
+          <details class="history-details" id="historyDetails" hidden>
+            <summary id="historySummary">ประวัติการเก็บเกี่ยวสำเร็จ (0)</summary>
+            <div id="harvestedCropsList" class="history-list"></div>
+          </details>
+        </div>
+
+        <div class="danger-zone-bar">
+          <span class="storage-note">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            ข้อมูลทั้งหมดถูกบันทึกไว้ในเบราว์เซอร์ของคุณ (localStorage) โดยอัตโนมัติ
+          </span>
+          <button type="button" class="link-danger" id="clearAllDataBtn">ล้างข้อมูลทั้งหมด</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="เมนูหลักมือถือ">
+      <button type="button" class="mobile-nav-btn is-active" data-view="explore">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+        <span>สำรวจผัก</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="calendar">
+        <div class="mobile-nav-icon-wrap">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+          <span class="nav-badge mobile-badge" id="mobileTaskBadge" hidden>0</span>
+        </div>
+        <span>ปฏิทินและเช็กลิสต์</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== VIEW 2: CROP DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="cropModalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalVegName">
+    <div class="modal-dialog" id="cropModalDialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="ปิดหน้าต่าง">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-body" id="cropModalBody"></div>
+      <div class="modal-footer">
+        <div class="modal-start-controls">
+          <label class="field-group" for="startDateInput">
+            <span>เริ่มปลูกวันที่</span>
+            <input type="date" id="startDateInput" />
+          </label>
+          <label class="field-group" for="cropNoteInput">
+            <span>ชื่อเรียกกระถาง (ไม่บังคับ)</span>
+            <input type="text" id="cropNoteInput" placeholder="เช่น ระเบียงฝั่งซ้าย" maxlength="40" />
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="startGrowingBtn">
+          + เริ่มต้นปลูกต้นนี้
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IN-APP CONFIRM MODAL ==================== -->
+  <div class="modal-backdrop confirm-backdrop" id="confirmBackdrop" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-dialog">
+      <h3 id="confirmTitle">ยืนยันการดำเนินการ</h3>
+      <p id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-soft" id="confirmCancelBtn">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" id="confirmOkBtn">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Classic scripts ensure zero CORS errors when opening index.html directly -->
+  <script src="data/provinces.js"></script>
+  <script src="data/vegetables.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

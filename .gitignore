@@ -1,0 +1,32 @@
+# Operating System Files (Windows & macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Environment Variables (เผื่ออนาคตมีการเก็บ API Key)
+.env
+.env.*
+!.env.example
+
+# Node.js / Build Tools (เผื่ออนาคตมีการติดตั้ง npm เพิ่ม)
+node_modules/
+dist/
+build/
